@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - name: Reproduce the README tables
+        run: cargo run --release --example tables
+      - name: The eviction cycle of Ao et al.
+        run: cargo run --release -- cycle --prompt fixed:100 --output fixed:400 --memory 200000

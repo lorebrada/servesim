@@ -1,0 +1,16 @@
+[package]
+name = "servesim"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A discrete-event simulator of an LLM inference server: continuous batching, a paged KV cache with prefix caching, chunked prefill and preemption."
+license = "MIT"
+repository = "https://github.com/lorebrada/servesim"
+readme = "README.md"
+keywords = ["llm", "inference", "simulation", "scheduling", "kv-cache"]
+categories = ["simulation", "science"]
+
+[dependencies]
+
+[profile.test]
+opt-level = 2
